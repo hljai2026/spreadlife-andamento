@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Spread Life Store · Andamento do Projeto</title>
+<style>
+  :root{
+    --ink:#243b36; --teal:#1f6f5c; --teal-soft:#2e8b73; --gold:#c79a3b;
+    --cream:#f7f3ea; --card:#ffffff; --line:#e7e0d0;
+    --done:#2e8b73; --prog:#d9a23b; --wait:#9aa4a0;
+    --shadow:0 10px 30px rgba(36,59,54,.10);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:linear-gradient(180deg,#f2ede1 0%,#f7f3ea 100%);
+    color:var(--ink); line-height:1.55; padding:28px 16px 60px;
+  }
+  .wrap{max-width:880px;margin:0 auto}
+  header.top{text-align:center;margin-bottom:26px}
+  .badge{display:inline-block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--teal);font-weight:700;margin-bottom:10px}
+  header.top h1{font-size:30px;font-weight:800;letter-spacing:-.5px}
+  header.top p{color:#5d6b66;font-size:15px;margin-top:6px}
+  .meta{font-size:13px;color:#7d8884;margin-top:10px}
+
+  /* overall progress */
+  .overall{background:var(--card);border:1px solid var(--line);border-radius:18px;
+    padding:24px;box-shadow:var(--shadow);display:flex;gap:24px;align-items:center;margin-bottom:22px;flex-wrap:wrap}
+  .ring{--p:80;width:120px;height:120px;border-radius:50%;flex:0 0 120px;
+    background:conic-gradient(var(--teal) calc(var(--p)*1%), #e9e2d2 0);
+    display:grid;place-items:center;position:relative}
+  .ring::after{content:"";position:absolute;inset:12px;background:var(--card);border-radius:50%}
+  .ring b{position:relative;z-index:1;font-size:28px;font-weight:800;color:var(--teal)}
+  .ring small{position:relative;z-index:1;display:block;font-size:11px;color:#7d8884;font-weight:600;margin-top:-4px}
+  .overall .txt{flex:1;min-width:240px}
+  .overall .txt h2{font-size:19px;margin-bottom:6px}
+  .overall .txt p{font-size:14px;color:#5d6b66}
+
+  .legend{display:flex;gap:16px;flex-wrap:wrap;margin:18px 2px 8px;font-size:13px;color:#5d6b66}
+  .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:middle}
+  .dot.done{background:var(--done)} .dot.prog{background:var(--prog)} .dot.wait{background:var(--wait)}
+
+  .phase{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:14px;
+    box-shadow:var(--shadow);overflow:hidden;transition:.2s}
+  .phase summary{list-style:none;cursor:pointer;padding:18px 20px;display:flex;align-items:center;gap:14px}
+  .phase summary::-webkit-details-marker{display:none}
+  .pnum{flex:0 0 38px;height:38px;border-radius:10px;background:var(--cream);border:1px solid var(--line);
+    display:grid;place-items:center;font-weight:800;color:var(--teal)}
+  .pmain{flex:1;min-width:0}
+  .pmain h3{font-size:16px}
+  .pmain .sub{font-size:12.5px;color:#86908c}
+  .pbar{height:8px;background:#ece5d5;border-radius:6px;margin-top:8px;overflow:hidden}
+  .pbar i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,var(--teal-soft),var(--teal))}
+  .chip{flex:0 0 auto;font-size:11.5px;font-weight:700;padding:5px 11px;border-radius:999px;white-space:nowrap}
+  .chip.done{background:#e6f3ee;color:#1f6f5c} .chip.prog{background:#fbf0d8;color:#a9791b} .chip.wait{background:#eef0ef;color:#6b756f}
+  .caret{flex:0 0 auto;color:#b7bdb9;transition:.2s}
+  details[open] .caret{transform:rotate(180deg)}
+  .pbody{padding:2px 20px 20px 72px}
+  .pbody .res{font-size:13px;color:#5d6b66;background:var(--cream);border-left:3px solid var(--gold);
+    padding:9px 12px;border-radius:8px;margin-bottom:12px}
+  ul.items{list-style:none}
+  ul.items li{padding:7px 0;border-bottom:1px dashed #ece5d5;font-size:14px;display:flex;gap:10px;align-items:flex-start}
+  ul.items li:last-child{border-bottom:none}
+  .mk{flex:0 0 auto;font-weight:800;width:18px}
+  .mk.done{color:var(--done)} .mk.prog{color:var(--prog)} .mk.wait{color:var(--wait)}
+
+  .section-title{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:#8a948f;
+    font-weight:800;margin:30px 4px 12px}
+  .extra{background:linear-gradient(180deg,#fffdf8,#fbf6ea);border:1px solid #ece0c2;border-radius:16px;
+    padding:20px;box-shadow:var(--shadow)}
+  .extra .intro{font-size:14px;color:#6a6147;margin-bottom:14px}
+  .extra ul{list-style:none;display:grid;gap:10px}
+  .extra li{display:flex;gap:12px;align-items:flex-start;font-size:14px}
+  .extra .ic{flex:0 0 26px;font-size:18px;line-height:1.3}
+  .extra li b{color:var(--ink)}
+  .extra .tag{font-size:10.5px;font-weight:700;color:#a9791b;background:#f6ead0;border-radius:6px;
+    padding:2px 7px;margin-left:6px;white-space:nowrap;text-transform:uppercase;letter-spacing:.04em}
+
+  .waiting{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;box-shadow:var(--shadow)}
+  .waiting ul{list-style:none;display:grid;gap:8px;margin-top:4px}
+  .waiting li{font-size:14px;display:flex;gap:10px}
+  .waiting li::before{content:"○";color:var(--wait);font-weight:800}
+
+  .scope{font-size:12.5px;color:#8a948f;background:#f1ede2;border-radius:12px;padding:14px 16px;margin-top:14px}
+  .scope b{color:#6f7873}
+
+  .invest{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-top:14px;box-shadow:var(--shadow)}
+  .invest-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+  .invest-label{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#8a948f;font-weight:700}
+  .invest-total{font-size:15px;font-weight:800;color:var(--teal)}
+  .invest-total small{font-size:11.5px;font-weight:600;color:#9aa4a0}
+  .invest-bar{height:7px;background:#ece5d5;border-radius:6px;margin:10px 0 8px;overflow:hidden}
+  .invest-bar i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,var(--teal-soft),var(--teal))}
+  .invest-row.foot{font-size:12.5px;color:#7d8884}
+  .invest-row.foot b{color:var(--ink)}
+
+  .road{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:var(--shadow)}
+  .step{display:flex;gap:14px;padding:10px 0;border-bottom:1px dashed #ece5d5}
+  .step:last-child{border-bottom:none}
+  .step .n{flex:0 0 26px;height:26px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:700}
+  .step .s{font-size:14px}
+  .step .s small{display:block;color:#86908c;font-size:12.5px}
+
+  footer{text-align:center;margin-top:30px;color:#8a948f;font-size:12.5px;line-height:1.7}
+  footer b{color:var(--teal)}
+  @media (max-width:560px){ .pbody{padding-left:20px} header.top h1{font-size:24px} }
+  .proof{display:inline-block;font-size:11px;font-weight:700;color:var(--teal);background:#e6f3ee;
+    border-radius:6px;padding:1px 7px;margin-left:4px;text-decoration:none;white-space:nowrap}
+  .proof:hover{background:#d4ebe2}
+  .extra .st{font-size:10.5px;font-weight:700;border-radius:6px;padding:2px 7px;margin-left:2px;white-space:nowrap}
+  .st.done{background:#e6f3ee;color:#1f6f5c}
+  .st.prog{background:#fbf0d8;color:#a9791b}
+  .st.cont{background:#eef0ef;color:#6b756f}
+  .docs{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:6px 10px;box-shadow:var(--shadow)}
+  .doc{display:flex;align-items:center;gap:12px;padding:13px 10px;text-decoration:none;color:var(--ink);border-bottom:1px dashed #ece5d5}
+  .doc:last-child{border-bottom:none}
+  .doc:hover{background:var(--cream);border-radius:10px}
+  .dic{flex:0 0 26px;font-size:20px;text-align:center}
+  .dtx{flex:1;min-width:0}
+  .dtx b{display:block;font-size:14.5px}
+  .dtx small{color:#86908c;font-size:12.5px}
+  .darr{color:var(--teal);font-weight:800;font-size:16px}
+  @media (max-width:560px){
+    body{padding:18px 12px 50px}
+    .overall{gap:16px}
+    .invest-row{flex-direction:column;gap:2px}
+    .invest-row.foot{flex-direction:column;gap:3px}
+    .pmain h3{font-size:15px}
+    .chip{font-size:10px;padding:4px 8px}
+    .extra li,.dtx b{font-size:13.5px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="badge">LJ Business Consulting</div>
+    <h1>Spread Life Store</h1>
+    <p>Organização de Catálogo, Site e Sistema de Estoque · Proposta 2026</p>
+    <div class="meta">Andamento do projeto · atualizado em 29/06/2026</div>
+  </header>
+
+  <section class="overall">
+    <div class="ring" style="--p:80"><b>80%</b></div>
+    <div class="txt">
+      <h2>Onde estamos</h2>
+      <p>A base do projeto está pronta: o catálogo foi limpo e organizado, e o site já está
+      com todos os produtos sincronizados com o Square. Estamos na reta final de organização
+      do site e do barcode. Alguns pontos dependem de informações suas e da migração do site para
+      uma hospedagem própria (o servidor atual está sendo devolvido pelo provedor).</p>
+    </div>
+  </section>
+
+  <div class="legend">
+    <span><span class="dot done"></span>Concluído</span>
+    <span><span class="dot prog"></span>Em andamento</span>
+    <span><span class="dot wait"></span>Aguardando / a fazer</span>
+    <span style="margin-left:auto;color:#b7bdb9">▾ toque em cada fase para ver os detalhes</span>
+  </div>
+
+  <!-- FASE 1 -->
+  <details class="phase" open>
+    <summary>
+      <div class="pnum">1</div>
+      <div class="pmain">
+        <h3>Limpeza do Catálogo</h3>
+        <div class="sub">Semanas 1–2 · catálogo do Square</div>
+        <div class="pbar"><i style="width:100%"></i></div>
+      </div>
+      <div class="chip done">Concluída</div>
+      <div class="caret">▾</div>
+    </summary>
+    <div class="pbody">
+      <div class="res"><b>Resultado entregue:</b> catálogo do Square limpo e 100% categorizado.</div>
+      <ul class="items">
+        <li><span class="mk done">✓</span> Produtos de teste removidos do catálogo</li>
+        <li><span class="mk done">✓</span> Produtos sem categoria organizados e atribuídos</li>
+        <li><span class="mk done">✓</span> Produtos de serviço (aulas) na categoria correta</li>
+        <li><span class="mk done">✓</span> Itens sem GTIN identificados e validados</li>
+        <li><span class="mk done">✓</span> Catálogo preparado para sincronizar com o site</li>
+        <li><span class="mk done">✓</span> Padronização de nomes dos produtos (Título | Autor)</li>
+      </ul>
+    </div>
+  </details>
+
+  <!-- FASE 2 -->
+  <details class="phase" open>
+    <summary>
+      <div class="pnum">2</div>
+      <div class="pmain">
+        <h3>Site Organizado</h3>
+        <div class="sub">Semanas 3–6 · WooCommerce (spreadlifestore.com)</div>
+        <div class="pbar"><i style="width:75%"></i></div>
+      </div>
+      <div class="chip prog">Em finalização</div>
+      <div class="caret">▾</div>
+    </summary>
+    <div class="pbody">
+      <div class="res"><b>Resultado esperado:</b> site com categorias funcionando, produtos únicos e menu navegável.</div>
+      <ul class="items">
+        <li><span class="mk done">✓</span> Backup completo do site (segurança garantida antes de qualquer mudança)</li>
+        <li><span class="mk done">✓</span> Todos os produtos importados do Square para o site</li>
+        <li><span class="mk done">✓</span> Sincronização Square ↔ site testada e funcionando</li>
+        <li><span class="mk prog">◐</span> Estrutura de categorias — mapeada e pronta, em execução
+            <small style="color:#86908c"> (608 produtos já cruzados com as categorias do Square)</small></li>
+        <li><span class="mk prog">◐</span> Limpeza de produtos duplicados — identificados, em ajuste</li>
+        <li><span class="mk wait">○</span> Configuração dos menus de navegação</li>
+      </ul>
+      <div class="scope" style="margin-top:12px"><b>Observação:</b> a finalização desta fase ficou ligada à
+      migração do site para a hospedagem própria. Por isso vamos organizar as categorias e os menus já no
+      servidor definitivo, para fazer uma vez só.</div>
+    </div>
+  </details>
+
+  <!-- FASE 3 -->
+  <details class="phase" open>
+    <summary>
+      <div class="pnum">3</div>
+      <div class="pmain">
+        <h3>Barcode e Processo</h3>
+        <div class="sub">Semanas 7–9 · estoque e documentação</div>
+        <div class="pbar"><i style="width:80%"></i></div>
+      </div>
+      <div class="chip prog">Em andamento</div>
+      <div class="caret">▾</div>
+    </summary>
+    <div class="pbody">
+      <div class="res"><b>Resultado esperado:</b> produtos com barcode padronizado + processo documentado + checklist.</div>
+      <ul class="items">
+        <li><span class="mk done">✓</span> Documento "Processo de Estoque" (PDF profissional) <a class="proof" href="https://drive.google.com/file/d/1NjY5pCFna7L_yh7Ku5SS8U-6hZYMAH59/view" target="_blank" rel="noopener">abrir ↗</a></li>
+        <li><span class="mk done">✓</span> Checklist operacional (1 página) <a class="proof" href="https://drive.google.com/file/d/1fcf7E2Dn9GOGrhJMyirmjcYUp6l4Viou/view" target="_blank" rel="noopener">abrir ↗</a></li>
+        <li><span class="mk done">✓</span> Especificação técnica de etiquetas</li>
+        <li><span class="mk prog">◐</span> Padronização final de barcode — depende da lista de itens sem código
+            <small style="color:#86908c"> (canecas, camisetas e similares)</small></li>
+        <li><span class="mk wait">○</span> Semana de suporte informal (após a conclusão)</li>
+      </ul>
+    </div>
+  </details>
+
+  <!-- BÔNUS -->
+  <div class="section-title">Bônus — incluídos no acompanhamento</div>
+  <div class="extra">
+    <p class="intro">Além do que estava combinado, alguns pontos surgiram no caminho e foram incluídos
+    como bônus, para a loja ficar redonda:</p>
+    <ul>
+      <li><span class="ic">🔐</span><div><b>Diagnóstico e solução do "site não seguro" (SSL)</b><span class="tag">bônus</span> <span class="st done">✓ feito</span><br>
+        <span style="color:#6a6147;font-size:13px">Investigação completa de certificado, DNS e hospedagem para entender a causa.</span></div></li>
+      <li><span class="ic">🚚</span><div><b>Migração para hospedagem própria</b><span class="tag">bônus</span> <span class="st prog">em andamento</span><br>
+        <span style="color:#6a6147;font-size:13px">Planejamento da troca de servidor — o provedor atual está devolvendo a hospedagem da loja.</span></div></li>
+      <li><span class="ic">🛒</span><div><b>Reconfiguração de frete (USPS) no checkout</b><span class="tag">bônus</span> <span class="st prog">em andamento</span><br>
+        <span style="color:#6a6147;font-size:13px">Ajuste de um erro que aparecia na finalização da compra.</span></div></li>
+      <li><span class="ic">🎥</span><div><b>Guia + vídeo de cadastro de produtos no Square</b><span class="tag">a pedido</span> <span class="st prog">em andamento</span><br>
+        <span style="color:#6a6147;font-size:13px">Passo a passo para você cadastrar os novos produtos com autonomia.</span></div></li>
+      <li><span class="ic">🔄</span><div><b>Gestão do catálogo em crescimento</b><span class="tag">bônus</span> <span class="st cont">contínuo</span><br>
+        <span style="color:#6a6147;font-size:13px">O catálogo passou de ~575 para 640+ produtos, com novos lotes chegando — reorganização contínua.</span></div></li>
+    </ul>
+  </div>
+
+  <!-- AGUARDANDO -->
+  <div class="section-title">Para seguirmos — o que depende de você</div>
+  <div class="waiting">
+    <ul>
+      <li>Lista dos produtos sem barcode (canecas, camisetas, almofadas) para padronizar o estoque</li>
+      <li>Preço de 4 itens pendentes</li>
+      <li>Definir como faremos a migração: acionar o responsável técnico do site, ou conduzirmos nós mesmos — sendo nós, pode levar um pouco mais, por envolver pesquisa técnica fora da minha área de consultoria.</li>
+    </ul>
+  </div>
+
+  <!-- PLANILHAS E DOCUMENTOS -->
+  <div class="section-title">Planilhas e documentos do projeto</div>
+  <div class="docs">
+    <a class="doc" href="https://docs.google.com/spreadsheets/d/14klUTZ0xYckJY_-jK-7tuyvnTfhee-aGhSEX_MHyXmE/edit" target="_blank" rel="noopener">
+      <span class="dic">📋</span>
+      <span class="dtx"><b>Planilha de Novos Produtos</b><small>Para cadastrar e conferir os produtos novos · aguardando preenchimento</small></span>
+      <span class="darr">↗</span>
+    </a>
+    <a class="doc" href="https://drive.google.com/file/d/1NjY5pCFna7L_yh7Ku5SS8U-6hZYMAH59/view" target="_blank" rel="noopener">
+      <span class="dic">📦</span>
+      <span class="dtx"><b>Processo de Estoque</b><small>Passo a passo de recebimento, scanner e estoque</small></span>
+      <span class="darr">↗</span>
+    </a>
+    <a class="doc" href="https://drive.google.com/file/d/1fcf7E2Dn9GOGrhJMyirmjcYUp6l4Viou/view" target="_blank" rel="noopener">
+      <span class="dic">✅</span>
+      <span class="dtx"><b>Checklist Operacional</b><small>Resumo de 1 página para o dia a dia</small></span>
+      <span class="darr">↗</span>
+    </a>
+  </div>
+
+  <!-- ROADMAP -->
+  <div class="section-title">Próximos passos até agosto</div>
+  <div class="road">
+    <div class="step"><div class="n">1</div><div class="s">Cadastro dos novos produtos no Square
+      <small>Guia + vídeo a caminho — você já pode começar conforme as caixas chegam</small></div></div>
+    <div class="step"><div class="n">2</div><div class="s">Definir hospedagem própria e migrar o site
+      <small>Resolve o "não seguro" de forma definitiva e dá controle total a vocês</small></div></div>
+    <div class="step"><div class="n">3</div><div class="s">Finalizar categorias e menus no servidor definitivo
+      <small>Fecha a Fase 2 — site organizado e navegável</small></div></div>
+    <div class="step"><div class="n">4</div><div class="s">Concluir barcode e estoque
+      <small>Fecha a Fase 3 — operação documentada e autônoma</small></div></div>
+    <div class="step"><div class="n">5</div><div class="s">Loja pronta para avaliar o desempenho até o fim do ano
+      <small>Base segura e organizada para a decisão sobre o futuro da loja</small></div></div>
+  </div>
+
+  <div class="scope">
+    <b>O que este projeto não cobre</b> (conforme a proposta): aumento de vendas por marketing,
+    fotos de produtos, criação de descrições/copy, e mudanças de design do site.
+  </div>
+
+  <!-- INVESTIMENTO (sutil) -->
+  <div class="invest">
+    <div class="invest-row">
+      <span class="invest-label">Investimento do projeto</span>
+      <span class="invest-total">R$ 2.000 <small>· 12 parcelas (R$ 167 + R$ 166/mês, 2×/mês)</small></span>
+    </div>
+    <div class="invest-bar"><i style="width:50%"></i></div>
+    <div class="invest-row foot">
+      <span>Investido até aqui: <b>R$ 999</b> · 6 de 12 parcelas em dia</span>
+      <span>Em aberto: R$ 1.001</span>
+    </div>
+  </div>
+
+  <footer>
+    <b>LJ Business Consulting</b> · Hadassa Lima<br>
+    Acompanhamento do projeto Spread Life Store · Proposta 2026
+  </footer>
+
+</div>
+
+<script>
+  // animação suave da barra geral e das fases ao abrir
+  window.addEventListener('load',()=>{
+    document.querySelectorAll('.pbar i').forEach(el=>{
+      const w=el.style.width; el.style.width='0'; requestAnimationFrame(()=>{el.style.transition='width 1s ease';el.style.width=w;});
+    });
+    const ring=document.querySelector('.ring');
+    let cur=0; const target=80; const b=ring.querySelector('b');
+    const t=setInterval(()=>{cur++; ring.style.setProperty('--p',cur); b.textContent=cur+'%'; if(cur>=target)clearInterval(t);},14);
+  });
+</script>
+</body>
+</html>
